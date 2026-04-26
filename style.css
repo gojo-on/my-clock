@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Oswald', sans-serif;
+}
+
+body {
+    background-color: #050505;
+    color: #b0b0b0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ================= SOAT DIZAYNI (Oldingi kodlar) ================= */
+.clock-container {
+    display: flex;
+    gap: 20px;
+    transition: all 0.5s ease;
+}
+
+.time-card {
+    background-color: #121212;
+    border-radius: 30px;
+    width: 350px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.number {
+    font-size: 250px;
+    font-weight: 700;
+    color: #c4c4c4;
+    line-height: 1;
+}
+
+.line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #050505;
+    transform: translateY(-50%);
+}
+
+.time-label {
+    position: absolute;
+    top: 20px;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.seconds {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 30px;
+}
+
+/* ================= HAMBURGER MUAMMOSINI ECHIMI ================= */
+.corner-trigger {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 100; /* Sidebar'dan pastroq bo'lishi kerak */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.corner-trigger:hover .hamburger {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.hamburger span {
+    width: 30px;
+    height: 4px;
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+/* JS orqali bu klass qo'shiladi va hamburger yo'qoladi */
+.corner-trigger.hidden-by-sidebar {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ================= YON MENYU (SIDEBAR) ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 300px;
+    height: 100vh;
+    background-color: #1a1a1a;
+    z-index: 200; /* Hamma narsadan ustun */
+    transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 30px; /* Padding kamaytirildi */
+    box-shadow: -5px 0 25px rgba(0,0,0,0.8);
+    overflow-y: auto; /* Agar donat ko'p joy olsa, skroll bo'lishi uchun */
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 35px; /* Biroz kichikroq */
+    align-self: flex-end;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+/* ================= TELEGRAM TUGMASI ================= */
+.tg-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #333;
+    transition: background 0.3s;
+}
+
+.tg-link:hover { background-color: #0088cc; }
+
+/* ================= DONAT BO'LIMI ================= */
+.donate-section {
+    margin-bottom: 20px;
+}
+
+.donate-toggle-btn {
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.donate-toggle-btn:hover { background-color: #4CAF50; }
+
+.donate-toggle-btn .arrow {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+/* Donat ochilganda o'qcha o'zgaradi */
+.donate-toggle-btn.active .arrow {
+    transform: rotate(180deg);
+}
+
+.donate-details {
+    background-color: #262626;
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    display: block; /* Hidden klassi bilan boshqariladi */
+}
+
+.donate-details.hidden {
+    display: none;
+}
+
+.qr-code {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.card-title { font-size: 16px; color: #aaa; margin-bottom: 5px; }
+.card-number { font-size: 20px; color: #fff; letter-spacing: 1px; font-weight: bold;}
+
+/* ================= RESPONSIVE (VERTIKAL TELEFON UCHUN) ================= */
+@media (max-width: 768px) {
+    .clock-container {
+        flex-direction: column;
+    }
+
+    .time-card {
+        width: 300px;
+        height: 300px;
+    }
+
+    .number { font-size: 200px; }
+
+    .corner-trigger {
+        top: 20px;
+        right: 20px;
+    }
+
+    .hamburger { opacity: 0.8; }
+}

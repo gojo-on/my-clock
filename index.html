@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gojo - Flip Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+</head>
+<body>
+
+
+
+    <div class="corner-trigger" id="corner-trigger">
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="close-btn">&times;</button>
+
+        <div class="links">
+            <a href="https://t.me/seni_telegraming" target="_blank" class="tg-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16.82 8.35L14.73 18.06C14.61 18.66 14.28 18.81 13.8 18.52L10.51 16.03L8.91 17.6C8.73 17.78 8.58 17.93 8.23 17.93L8.47 14.56L14.51 9.07C14.78 8.83 14.44 8.69 14.09 8.92L6.62 13.66L3.39 12.65C2.69 12.43 2.68 11.95 3.54 11.61L16.2 6.74C16.78 6.52 17.29 6.87 16.82 8.35Z" fill="white"/>
+                </svg>
+                Telegram
+            </a>
+
+            <div class="donate-section">
+                <button class="donate-toggle-btn" id="donate-toggle">
+                    Donat Qilish
+                    <span class="arrow" id="donate-arrow">▼</span>
+                </button>
+                <div class="donate-details hidden" id="donate-details">
+                    <div class="qr-code">
+                        <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="100" height="100" fill="#f0f0f0"/>
+                            <rect x="10" y="10" width="20" height="20" fill="black"/>
+                            <rect x="70" y="10" width="20" height="20" fill="black"/>
+                            <rect x="10" y="70" width="20" height="20" fill="black"/>
+                            <rect x="40" y="40" width="20" height="20" fill="black"/>
+                            <p style="color:black; font-size:10px; transform:translateY(50px) translateX(25px);">QR KOD</p>
+                        </svg>
+                    </div>
+                    <p class="card-title">Karta raqami:</p>
+                    <p class="card-number">8600 0000 0000 0000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="clock-container">
+        <div class="time-card">
+            <div class="time-label date-label" id="date-label">--/--/--</div>
+            <div class="number" id="hours">00</div>
+            <div class="line"></div>
+        </div>
+        <div class="time-card">
+            <div class="time-label day-label" id="day-label">kun</div>
+            <div class="number" id="minutes">00</div>
+            <div class="line"></div>
+            <div class="seconds" id="seconds">00</div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
